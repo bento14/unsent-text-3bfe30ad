@@ -33,6 +33,8 @@ def check_gate(line: str) -> None:
     one line, exactly one sentence."""
     assert 1 <= len(line) <= 240, len(line)
     assert line.strip() and "\n" not in line
+    # Finisher second pass: no leading/trailing space may pad the text.
+    assert line == line.strip()
     assert line.endswith(".") and line.count(".") == 1
 
 
